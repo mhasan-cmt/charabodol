@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Spring Boot's default console logging (set LOGGING_STRUCTURED_FORMAT_CONSOLE=ecs in prod for JSON lines),
+  plus EC48: ERROR events go to Sentry when SENTRY_DSN is set. With no DSN the appender does nothing.
+-->
+<configuration>
+    <include resource="org/springframework/boot/logging/logback/defaults.xml"/>
+    <include resource="org/springframework/boot/logging/logback/console-appender.xml"/>
+
+    <springProperty name="sentryDsn" source="SENTRY_DSN" defaultValue=""/>
+    <springProperty name="sentryEnv" source="SENTRY_ENVIRONMENT" defaultValue="development"/>
+
+    <appender name="SENTRY" class="io.sentry.logback.SentryAppender">
+        <options>
+            <dsn>${sentryDsn}</dsn>
+            <environment>${sentryEnv}</environment>
+            <!-- No request bodies, cookies or user PII leave the server. -->
+            <sendDefaultPii>false</sendDefaultPii>
+        </options>
+        <minimumEventLevel>ERROR</minimumEventLevel>
+        <minimumBreadcrumbLevel>INFO</minimumBreadcrumbLevel>
+    </appender>
+
+    <root level="INFO">
+        <appender-ref ref="CONSOLE"/>
+        <appender-ref ref="SENTRY"/>
+    </root>
+</configuration>

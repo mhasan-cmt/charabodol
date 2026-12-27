@@ -1,0 +1,15 @@
+import { hasLocale } from "next-intl";
+import { getRequestConfig } from "next-intl/server";
+import { locale as rootLocale } from "next/root-params";
+import { DISPLAY_TIME_ZONE } from "./format";
+import { routing } from "./routing";
+
+export default getRequestConfig(async ({ locale: explicit }) => {
+  const candidate = explicit ?? (await rootLocale());
+  const locale = hasLocale(routing.locales, candidate) ? candidate : routing.defaultLocale;
+  return {
+    locale,
+    timeZone: DISPLAY_TIME_ZONE,
+    messages: (await import(`../../messages/${locale}.json`)).default,
+  };
+});

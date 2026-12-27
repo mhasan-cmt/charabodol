@@ -1,0 +1,163 @@
+# Charabodol CI/CD (same shape as the Haatly sites)
+#
+#   Merge request → frontend-check + backend-test
+#   Merge to main → both checks, then deploy-production on the server from /opt/plantswap
+#   Roll back     → Build → Pipelines → retry deploy-production on an older pipeline
+#                   (database migrations are additive and are NOT undone by a rollback)
+#
+# One-time server setup (folder, .env, DNS, Nginx): docs/DEPLOY.md.
+
+workflow:
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $CI_PIPELINE_SOURCE == "push"
+    - if: $CI_PIPELINE_SOURCE == "web"        # manual "Run pipeline" button
+
+stages: [check, deploy]
+
+variables:
+  # Default clean, but leave backend/target: older test runs left it root-owned, which git can't delete.
+  # backend-test removes it with Docker; new runs no longer create it.
+  GIT_CLEAN_FLAGS: -ffdx -e backend/target/
+  DEPLOY_DIR: /opt/plantswap
+  BACKEND_CONTAINER: plantswap-backend
+  FRONTEND_CONTAINER: plantswap-frontend
+  NGINX_CONTAINER: nginx   # the shared reverse proxy on the edge network
+
+frontend-check:
+  stage: check
+  tags: [build-shafins-macmini]
+  image: node:22-bookworm
+  cache:
+    key:
+      files: [frontend/pnpm-lock.yaml]
+    paths: [frontend/.pnpm-store/]
+  script:
+    - cd frontend
+    - corepack enable
+    - pnpm config set store-dir .pnpm-store
+    - pnpm install --frozen-lockfile
+    - pnpm i18n:check   # EC30: bn and en have the same keys
+    - pnpm lint
+    - pnpm typecheck
+    - pnpm test
+  interruptible: true
+
+# Integration tests start Postgres/Redis/MinIO with Testcontainers, so they run where Docker is: the
+# deploy runner, inside a JDK container that talks to the host's Docker daemon. Host networking lets it
+# reach the containers' published ports on localhost (the bridge gateway is firewalled on the server). The source goes in
+# read-only and is built on a copy inside the container, so no root-owned files land in the checkout.
+backend-test:
+  stage: check
+  tags: [deploy-shafins-macmini]
+  script:
+    # Earlier runs left a root-owned backend/target (the checkout skips it, see GIT_CLEAN_FLAGS); Docker can remove it.
+    - docker run --rm -v "$CI_PROJECT_DIR/backend:/src" alpine:3 rm -rf /src/target
+    - >
+      docker run --rm
+      --network host
+      -v /var/run/docker.sock:/var/run/docker.sock
+      -v plantswap-m2:/root/.m2
+      -v "$CI_PROJECT_DIR/backend:/src:ro"
+      eclipse-temurin:21-jdk
+      sh -c 'cp -r /src /build && cd /build && sh ./mvnw -B -ntp verify'
+  interruptible: true
+
+deploy-production:
+  stage: deploy
+  tags: [deploy-shafins-macmini]
+  needs: [frontend-check, backend-test]
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+  resource_group: production-plantswap
+  environment:
+    name: production
+    url: https://charabodol.connektifyglobal.com
+  script:
+    - '[ -f "$DEPLOY_DIR/.env" ] || { echo "No $DEPLOY_DIR/.env: do the one-time server setup in docs/DEPLOY.md first"; exit 1; }'
+    - '[ -r "$DEPLOY_DIR/.env" ] && [ -w "$DEPLOY_DIR" ] || { echo "$(id -un) cannot read $DEPLOY_DIR/.env or write $DEPLOY_DIR. On the server: sudo chown -R $(id -un) $DEPLOY_DIR"; exit 1; }'
+    # Build-time values for the frontend (NEXT_PUBLIC_* are inlined into the bundle). Read key by key:
+    # the .env is in Docker's format, not shell's.
+    - env_value() { grep -E "^$1=" "$DEPLOY_DIR/.env" | tail -1 | cut -d= -f2-; }
+    - DOMAIN=$(env_value DOMAIN)
+    - '[ -n "$DOMAIN" ] || { echo "DOMAIN missing in $DEPLOY_DIR/.env"; exit 1; }'
+    # EC50: never start with an empty or placeholder secret.
+    - |
+      for key in DB_PASSWORD JWT_SECRET S3_SECRET_KEY MAIL_PASSWORD; do
+        value=$(env_value $key)
+        case "$value" in ""|CHANGE_ME*|change-me*) echo "$key is not set in $DEPLOY_DIR/.env"; exit 1 ;; esac
+      done
+    - TAG=$CI_COMMIT_SHORT_SHA
+    - docker build --pull -t plantswap-backend:$TAG -t plantswap-backend:latest backend
+    - >
+      docker build --pull -t plantswap-frontend:$TAG -t plantswap-frontend:latest
+      --build-arg NEXT_PUBLIC_API_URL=https://$DOMAIN
+      --build-arg NEXT_PUBLIC_SITE_URL=https://$DOMAIN
+      --build-arg NEXT_PUBLIC_CONTACT_EMAIL="$(env_value CONTACT_EMAIL)"
+      --build-arg NEXT_PUBLIC_HERO_VIDEO_URL="$(env_value HERO_VIDEO_URL)"
+      --build-arg NEXT_PUBLIC_HERO_POSTER_URL="$(env_value HERO_POSTER_URL)"
+      --build-arg NEXT_PUBLIC_SENTRY_DSN="$(env_value FRONTEND_SENTRY_DSN)"
+      frontend
+    # The repo is the source of truth for the stack and the ops scripts.
+    - cp infra/docker-compose.prod.yml "$DEPLOY_DIR/docker-compose.yml"
+    - mkdir -p "$DEPLOY_DIR/scripts" && cp infra/scripts/common.sh infra/scripts/backup.sh infra/scripts/restore.sh infra/scripts/disk-alert.sh "$DEPLOY_DIR/scripts/"
+    - cd "$DEPLOY_DIR"
+    # Remember what's running now so a failed deploy can roll back to it
+    - |
+      PREV_IMAGE=$(docker inspect -f '{{.Config.Image}}' $BACKEND_CONTAINER 2>/dev/null || true)
+      PREV_TAG=${PREV_IMAGE##*:}
+      echo "previous version: ${PREV_TAG:-none}"
+    - |
+      wait_healthy() {
+        for i in $(seq 1 60); do
+          status=$(docker inspect -f '{{.State.Health.Status}}' "$1" 2>/dev/null || echo missing)
+          echo "$1: $status"
+          [ "$status" = "healthy" ] && return 0
+          [ "$status" = "unhealthy" ] && return 1
+          sleep 5
+        done
+        return 1
+      }
+
+      # nginx resolves upstream names once, at (re)load: recreated containers get new IPs, so reload it or it 502s.
+      reload_nginx() {
+        docker exec $NGINX_CONTAINER nginx -s reload || echo "WARNING: could not reload $NGINX_CONTAINER; the site will 502 until it is reloaded"
+      }
+
+      rollback() {
+        docker logs --tail 80 $BACKEND_CONTAINER || true
+        docker logs --tail 40 $FRONTEND_CONTAINER || true
+        for c in $BACKEND_CONTAINER $FRONTEND_CONTAINER; do   # what the health check itself saw
+          echo "--- $c health:"; docker inspect -f '{{range .State.Health.Log}}{{.ExitCode}} {{.Output}}{{end}}' "$c" 2>/dev/null | tail -c 600 || true
+        done
+        if [ -n "$PREV_TAG" ] && [ "$PREV_TAG" != "$TAG" ]; then
+          echo "Deploy failed; rolling back to $PREV_TAG"
+          IMAGE_TAG=$PREV_TAG docker compose up -d --no-build backend frontend
+          if wait_healthy $BACKEND_CONTAINER && wait_healthy $FRONTEND_CONTAINER; then
+            reload_nginx
+            echo "Rollback to $PREV_TAG is healthy; site is up on the previous version"
+          else
+            echo "Rollback to $PREV_TAG is ALSO unhealthy; site is down, needs attention"
+          fi
+        else
+          echo "No previous version to roll back to"
+        fi
+        exit 1
+      }
+
+      # EC44: the backend runs database migrations on boot, against real data, so back up first.
+      if [ -n "$(docker compose ps --status running -q postgres 2>/dev/null)" ]; then
+        scripts/backup.sh || { echo "Backup failed; not deploying"; exit 1; }
+      fi
+
+      IMAGE_TAG=$TAG docker compose up -d --no-build --remove-orphans
+      wait_healthy $BACKEND_CONTAINER || rollback
+      wait_healthy $FRONTEND_CONTAINER || rollback
+      reload_nginx
+      echo "Deployed $TAG: https://$DOMAIN"
+    # Keep the 5 most recent images of each for rollback (never the one just deployed), drop older ones
+    - |
+      for repo in plantswap-backend plantswap-frontend; do
+        docker images $repo --format '{{.Tag}} {{.CreatedAt}}' | grep -v -e '^latest ' -e "^$TAG " | sort -k2 -r | awk 'NR>5 {print $1}' | xargs -I{} docker rmi $repo:{} 2>/dev/null || true
+      done
+    - docker image prune -f

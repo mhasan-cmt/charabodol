@@ -1,0 +1,965 @@
+{
+  "Metadata": {
+    "description": "Swap, give away or sell plants in Dhaka."
+  },
+  "Header": {
+    "support": "Support",
+    "home": "Home",
+    "login": "Log in",
+    "register": "Sign up",
+    "profile": "My profile",
+    "logout": "Log out",
+    "unverified": "Verify your email to list, offer and chat.",
+    "verifyNow": "Verify now",
+    "browse": "Browse",
+    "post": "Post a plant",
+    "myListings": "My listings",
+    "myDeals": "My deals",
+    "messages": "Messages",
+    "unread": "{count, number} unread",
+    "notifications": "Notifications",
+    "blog": "Blog",
+    "myArticles": "My articles",
+    "mainNav": "Main",
+    "account": "Account menu",
+    "write": "Write an article",
+    "admin": "Admin panel"
+  },
+  "LocaleSwitcher": {
+    "label": "Change language"
+  },
+  "Home": {
+    "support": {
+      "title": "This site runs on your kindness",
+      "body": "Swapping and giving away plants here will always be free, with no ads. We pay for the server and domain ourselves. If you like it, treat us to tea and a samosa; it keeps us going.",
+      "button": "Buy us a samosa"
+    },
+    "subtitle": "A place for Dhaka's plant lovers to swap, give away and sell plants.",
+    "seeAll": "See all",
+    "empty": "Nothing here yet — be the first to post!",
+    "eyebrow": "For Dhaka's plant lovers · no fees",
+    "heroTitle": "Swap plants, <green>grow</green> <red>together</red>",
+    "searchLabel": "Search plants",
+    "searchPlaceholder": "Money plant, rose, aloe vera…",
+    "popular": "Popular searches",
+    "chips": {
+      "moneyPlant": "Money plant",
+      "snakePlant": "Snake plant",
+      "rose": "Rose",
+      "aloe": "Aloe vera"
+    },
+    "scrollDown": "See how it works",
+    "stats": {
+      "label": "At a glance",
+      "listings": "plants up for swap or giveaway",
+      "giveaways": "free giveaways right now",
+      "areas": "Dhaka areas covered",
+      "articles": "plant-care articles",
+      "price": "cost to swap, always"
+    },
+    "how": {
+      "title": "Your extra plant is <green>someone's new favourite</green>",
+      "subtitle": "Three steps from your balcony to someone else's.",
+      "post": {
+        "eyebrow": "Post",
+        "title": "Snap it, post it",
+        "body": "Add a few photos, say what you have and what you'd like in return — or simply give it away.",
+        "a": "Up to 6 photos",
+        "b": "Swap or giveaway",
+        "c": "Your area, so neighbours find it first",
+        "cta": "Post a plant"
+      },
+      "chat": {
+        "eyebrow": "Chat",
+        "title": "Agree in the chat",
+        "body": "Make an offer with one of your plants or ask for a giveaway, then sort out the details in chat.",
+        "a": "Real-time chat",
+        "b": "Offers and requests in one place",
+        "c": "Block and report if something feels off",
+        "cta": "Browse plants"
+      },
+      "handover": {
+        "eyebrow": "Hand over",
+        "title": "Meet, swap, rate",
+        "body": "Pick a time and place, hand the plants over and both confirm. Reviews keep the community friendly.",
+        "a": "Meetup, pickup or drop-off",
+        "b": "Both sides confirm",
+        "c": "Ratings on every profile",
+        "cta": "My deals"
+      },
+      "visual": {
+        "photoAlt": "Money plant cuttings rooting in jars of water",
+        "swap": "Swap",
+        "plant": "Money plant cutting",
+        "area": "Dhanmondi",
+        "msg1": "Hi! Is the money plant still available?",
+        "msg2": "Yes! Would you swap a snake plant?",
+        "seen": "Seen",
+        "handover": "Handover confirmed",
+        "when": "Saturday, 5 PM · Dhanmondi Lake",
+        "rated": "Rated by both"
+      }
+    },
+    "swaps": {
+      "eyebrow": "Fresh on the shelf",
+      "title": "Latest swaps"
+    },
+    "giveaways": {
+      "eyebrow": "Free to a good home",
+      "title": "Latest giveaways"
+    },
+    "blog": {
+      "eyebrow": "From the blog",
+      "title": "Grow better, together.",
+      "all": "All articles"
+    },
+    "cta": {
+      "title": "Got a plant that needs a new home?",
+      "body": "Post it in a minute. Someone nearby is looking for exactly that plant.",
+      "post": "Post a plant",
+      "write": "Share a care tip"
+    },
+    "sales": {
+      "eyebrow": "Fair prices, local sellers",
+      "title": "Plants for sale"
+    },
+    "guide": {
+      "watch": "Watch how it works",
+      "title": "How to use {name}",
+      "close": "Close video"
+    }
+  },
+  "Browse": {
+    "title": "Browse plants",
+    "search": "Search",
+    "searchPlaceholder": "Search in Bangla or English, e.g. মানি প্ল্যান্ট",
+    "type": "Type",
+    "any": "Any",
+    "area": "Area",
+    "anyArea": "All of Dhaka",
+    "species": "Plant",
+    "size": "Size",
+    "careLevel": "Care",
+    "sort": "Sort",
+    "sortNewest": "Newest first",
+    "sortNear": "Near the chosen area",
+    "filters": "Filters",
+    "apply": "Search",
+    "reset": "Clear",
+    "nearNeedsArea": "Choose an area to sort by distance.",
+    "count": "{count, plural, one {# plant} other {# plants}}",
+    "loadFailed": "Couldn't load listings. Please try again.",
+    "empty": "No plants match these filters.",
+    "pagination": "Pages",
+    "prev": "Previous",
+    "next": "Next"
+  },
+  "Listing": {
+    "newTitle": "Post a plant",
+    "editTitle": "Edit listing",
+    "type": {
+      "SWAP": "Swap",
+      "GIVEAWAY": "Giveaway",
+      "SELL": "Sell"
+    },
+    "typeHint": {
+      "SWAP": "Trade it for another plant",
+      "GIVEAWAY": "Give it away for free",
+      "SELL": "Sell it at a price you set"
+    },
+    "status": {
+      "DRAFT": "Draft",
+      "ACTIVE": "Active",
+      "RESERVED": "Reserved",
+      "COMPLETED": "Completed",
+      "ARCHIVED": "Archived",
+      "REMOVED": "Removed"
+    },
+    "size": {
+      "SMALL": "Small",
+      "MEDIUM": "Medium",
+      "LARGE": "Large"
+    },
+    "careLevel": {
+      "EASY": "Easy",
+      "MODERATE": "Moderate",
+      "EXPERT": "Expert"
+    },
+    "light": {
+      "LOW": "Low light",
+      "MEDIUM": "Medium light",
+      "BRIGHT_INDIRECT": "Bright, indirect",
+      "DIRECT": "Direct sun"
+    },
+    "fields": {
+      "type": "What do you want to do?",
+      "title": "Title",
+      "species": "Plant",
+      "speciesText": "Plant name",
+      "description": "Description",
+      "size": "Size",
+      "careLevel": "Care",
+      "light": "Light",
+      "area": "Area",
+      "pot": "Pot included",
+      "lookingFor": "Looking for",
+      "lookingForText": "What would you like in return?",
+      "wantedSpecies": "Plants you'd like",
+      "price": "Price (৳)",
+      "homeDelivery": "I can deliver to their home",
+      "deliveryCharge": "Delivery charge (৳)"
+    },
+    "potYes": "Yes",
+    "potNo": "No",
+    "openToOffers": "Open to any offer",
+    "postedOn": "Posted {date}",
+    "descriptionHint": "Age, health, anything useful. No phone numbers, chat in the app.",
+    "areaHint": "Only the area is shown, never your address.",
+    "photosHint": "Add 1–{max, number} photos. The first one is the cover.",
+    "cover": "Cover",
+    "moveLeft": "Move earlier",
+    "moveRight": "Move later",
+    "deletePhoto": "Delete photo",
+    "uploading": "Uploading…",
+    "addPhotos": "Add photos",
+    "steps": {
+      "details": "Details",
+      "photos": "Photos",
+      "review": "Publish"
+    },
+    "saveContinue": "Save and continue",
+    "createDraft": "Continue to photos",
+    "continue": "Continue",
+    "warnings": {
+      "PRICE_MENTIONED": "This looks like it mentions a price. Swaps and giveaways are free; to ask for money, post it as Sell instead.",
+      "CONTACT_INFO": "This contains a phone number or email. Anyone can see it — consider sharing it in chat instead."
+    },
+    "warningsHint": "You can still publish, or go back to Details to edit.",
+    "publish": "Publish",
+    "viewListing": "View listing",
+    "searchSpecies": "Type a plant name, in Bangla or English",
+    "popularPlants": "Popular",
+    "useTyped": "Not in the list? Use “{name}”",
+    "noPlantMatch": "No plant with that name yet.",
+    "changePlant": "Change",
+    "wantedChosen": "{count, number} chosen",
+    "removeWanted": "Remove {name}",
+    "wantedFull": "That's {max, number} plants, the most you can pick.",
+    "openToOffersHint": "See what people offer and decide then.",
+    "lookingForHint": "Anything else, e.g. a cutting, a pot, or any flowering plant.",
+    "optional": "(optional)",
+    "deliveryHint": "0 means free delivery. They pay you directly along with the plant.",
+    "homeDelivery": "Home delivery: {charge}",
+    "freeDelivery": "Free home delivery",
+    "moreDetails": "More details (optional)",
+    "titleHint": "Leave it empty and we'll use the plant's name",
+    "publishing": "Posting…"
+  },
+  "MyListings": {
+    "title": "My listings",
+    "all": "All",
+    "new": "Post a plant",
+    "empty": "No listings here.",
+    "edit": "Edit",
+    "archive": "Archive",
+    "archiveConfirm": "Archive this listing? It will be hidden and can't be published again.",
+    "republish": "Re-publish"
+  },
+  "Auth": {
+    "loginTitle": "Log in",
+    "loginSubmit": "Log in",
+    "registerTitle": "Create an account",
+    "registerSubmit": "Sign up",
+    "verifyTitle": "Verify your email",
+    "verifyIntro": "We sent a 6-digit code to your email. It expires in 10 minutes.",
+    "verifySubmit": "Verify",
+    "resend": "Send a new code",
+    "resendSent": "If the address needs verifying, a new code is on its way.",
+    "forgotTitle": "Forgot password",
+    "forgotIntro": "Enter your email and we'll send you a reset code.",
+    "forgotSubmit": "Send code",
+    "resetTitle": "Set a new password",
+    "resetIntro": "Enter the code from your email and choose a new password.",
+    "resetSubmit": "Save password",
+    "resetDone": "Password changed. Log in with your new password.",
+    "email": "Email",
+    "password": "Password",
+    "passwordHint": "At least 8 characters.",
+    "newPassword": "New password",
+    "name": "Name",
+    "area": "Your area in Dhaka",
+    "areaPlaceholder": "Choose an area",
+    "code": "Verification code",
+    "forgotLink": "Forgot password?",
+    "noAccount": "New here?",
+    "haveAccount": "Already have an account?",
+    "agree": "By creating an account you agree to the <terms>terms of use</terms> and <privacy>privacy policy</privacy>."
+  },
+  "Profile": {
+    "editTitle": "Edit profile",
+    "displayName": "Display name",
+    "bio": "About you",
+    "area": "Area",
+    "phone": "Phone (optional)",
+    "phoneHint": "Never shown publicly. You choose when to share it in a chat.",
+    "language": "Preferred language",
+    "save": "Save",
+    "saved": "Saved",
+    "avatar": "Profile photo",
+    "avatarChange": "Change photo",
+    "avatarHint": "JPEG, PNG or WebP, up to 10 MB.",
+    "memberSince": "Member since {date}",
+    "completedSwaps": "Swaps",
+    "completedGiveaways": "Giveaways",
+    "rating": "Rating",
+    "noRating": "No ratings yet",
+    "listings": "Plants on offer",
+    "noListings": "No active listings.",
+    "reviews": "Reviews",
+    "noReviews": "No reviews yet.",
+    "ratingCount": "{count, plural, one {# rating} other {# ratings}}"
+  },
+  "Language": {
+    "bn": "বাংলা",
+    "en": "English"
+  },
+  "Validation": {
+    "required": "This field is required.",
+    "email": "Enter a valid email address.",
+    "passwordShort": "Use at least 8 characters.",
+    "passwordLong": "This password is too long.",
+    "code": "Enter the 6-digit code.",
+    "phone": "Enter a Bangladeshi mobile number, e.g. 01712345678.",
+    "tooLong": "This is too long.",
+    "tooShort": "Use at least 3 characters.",
+    "tooMany": "Pick at most 10.",
+    "wantRequired": "Say what you're looking for, pick plants, or tick \"Open to any offer\".",
+    "invalid": "Please check this field.",
+    "future": "Choose a time in the future.",
+    "tooManyTags": "Use at most 5 tags."
+  },
+  "Errors": {
+    "AUTH_INVALID_CREDENTIALS": "Wrong email or password.",
+    "AUTH_ACCOUNT_SUSPENDED": "This account has been suspended.",
+    "AUTH_EMAIL_NOT_VERIFIED": "Please verify your email first.",
+    "OTP_INVALID": "That code isn't right. Check it or send a new one.",
+    "OTP_EXPIRED": "That code has expired. Send a new one.",
+    "OTP_ATTEMPTS_EXCEEDED": "Too many wrong tries. Send a new code.",
+    "RATE_LIMITED": "Too many attempts. Please wait a little and try again.",
+    "AREA_INVALID": "Choose an area from the list.",
+    "VALIDATION_FAILED": "Please check the highlighted fields.",
+    "IMAGE_UNSUPPORTED_TYPE": "Only JPEG, PNG or WebP photos are accepted.",
+    "IMAGE_HEIC_UNSUPPORTED": "iPhone HEIC photos aren't supported yet. Please choose a JPEG.",
+    "IMAGE_INVALID": "We couldn't read that image.",
+    "IMAGE_DIMENSIONS_TOO_LARGE": "That image is too large. Try a smaller one.",
+    "PAYLOAD_TOO_LARGE": "The file is too big (max 10 MB).",
+    "CONFLICT": "Someone just did the same thing. Please try again.",
+    "NETWORK": "Can't reach the server. Check your connection.",
+    "FORBIDDEN": "You can't do that.",
+    "NOT_FOUND": "Not found.",
+    "LISTING_INVALID_TRANSITION": "This listing can't do that in its current state.",
+    "LISTING_NOT_EDITABLE": "This listing can't be edited any more.",
+    "LISTING_PHOTO_REQUIRED": "Add at least one photo.",
+    "LISTING_LIMIT_REACHED": "You've reached the listing limit (20 active, 20 drafts).",
+    "LISTING_IMAGE_LIMIT": "A listing can have at most 6 photos.",
+    "LISTING_SPECIES_REQUIRED": "Choose a plant or type its name.",
+    "LISTING_WANT_REQUIRED": "Say what you're looking for, or tick \"Open to any offer\".",
+    "SPECIES_INVALID": "Choose a plant from the list.",
+    "IMAGE_BUSY": "We're busy processing photos. Please try again in a moment.",
+    "UNKNOWN": "Something went wrong. Please try again.",
+    "CHOOSE_OFFER": "Choose which of your plants to offer.",
+    "DEAL_INVALID_TRANSITION": "That can't be done at this stage of the deal. Refresh to see the latest.",
+    "DEAL_DUPLICATE": "You already have an open offer or request on this plant.",
+    "DEAL_OWN_LISTING": "You can't make an offer on your own plant.",
+    "GIVEAWAY_REQUEST_LIMIT": "You have 5 open giveaway requests. Wait for one to finish first.",
+    "LISTING_NOT_ACTIVE": "This plant isn't available any more.",
+    "LISTING_HAS_OPEN_DEAL": "This plant is still part of an open deal.",
+    "USER_BLOCKED": "You can't interact with this person.",
+    "CHAT_OWN_LISTING": "This is your own plant.",
+    "CONVERSATION_READ_ONLY": "This conversation is closed for new messages.",
+    "REVIEW_NOT_ALLOWED": "Only completed deals can be reviewed.",
+    "REVIEW_WINDOW_CLOSED": "The 14 days for reviewing this deal are over.",
+    "REVIEW_DUPLICATE": "You have already reviewed this deal.",
+    "ARTICLE_INVALID_TRANSITION": "That can't be done to this article right now. Reload and try again.",
+    "ARTICLE_INCOMPLETE": "Add a title, a category and some text before submitting.",
+    "ARTICLE_NOT_EDITABLE": "This article can't be edited right now. Withdraw or unpublish it first.",
+    "ARTICLE_BODY_INVALID": "The article text couldn't be read. Please copy it into a new article.",
+    "ARTICLE_CATEGORY_INVALID": "Please choose a category from the list.",
+    "ARTICLE_VERSION_CONFLICT": "The article changed while you were reviewing it. Reload to see the latest version.",
+    "ARTICLE_SELF_APPROVAL": "Another admin has to approve your own article.",
+    "ARTICLE_REVIEW_NOTE_REQUIRED": "Write a note so the author knows what to change.",
+    "ADMIN_CANNOT_SUSPEND_ADMIN": "Admins can't be suspended here.",
+    "REPORT_ALREADY_HANDLED": "Someone already handled this report. Reload the queue.",
+    "REPORT_ACTION_NOT_APPLICABLE": "That action doesn't fit this kind of report.",
+    "CATEGORY_IN_USE": "Articles use this category, so it can't be deleted.",
+    "LISTING_PRICE_REQUIRED": "Add a price for a plant you are selling.",
+    "LISTING_DELIVERY_CHARGE_REQUIRED": "Add a delivery charge (0 for free delivery).",
+    "DELIVERY_NOT_OFFERED": "This plant doesn't come with home delivery.",
+    "ADDRESS_REQUIRED": "Add the delivery address.",
+    "PHOTO_REQUIRED": "Add at least one photo."
+  },
+  "MyDeals": {
+    "title": "My deals",
+    "byRole": "Show",
+    "byStatus": "Status",
+    "role": {
+      "all": "All",
+      "requester": "Sent",
+      "owner": "Received"
+    },
+    "all": "All",
+    "empty": "No deals here yet."
+  },
+  "Deal": {
+    "title": "Deal",
+    "status": {
+      "PROPOSED": "Waiting for reply",
+      "ACCEPTED": "Accepted",
+      "SCHEDULED": "Handover set",
+      "COMPLETED": "Completed",
+      "DECLINED": "Declined",
+      "WITHDRAWN": "Withdrawn",
+      "EXPIRED": "Expired",
+      "CANCELLED": "Cancelled"
+    },
+    "kind": {
+      "SWAP": "Swap",
+      "GIVEAWAY": "Giveaway",
+      "SELL": "Sale"
+    },
+    "incoming": {
+      "SWAP": "offered you a swap",
+      "GIVEAWAY": "asked for your plant",
+      "SELL": "wants to buy your plant"
+    },
+    "outgoing": {
+      "SWAP": "— your swap offer",
+      "GIVEAWAY": "— your request",
+      "SELL": "— your buy request"
+    },
+    "headline": {
+      "incoming": {
+        "SWAP": "<who>{name}</who> offered you a swap",
+        "GIVEAWAY": "<who>{name}</who> asked for your plant",
+        "SELL": "<who>{name}</who> wants to buy your plant"
+      },
+      "outgoing": {
+        "SWAP": "Your swap offer to <who>{name}</who>",
+        "GIVEAWAY": "Your request to <who>{name}</who>",
+        "SELL": "Your buy request to <who>{name}</who>"
+      }
+    },
+    "yourMove": "Your turn",
+    "loginTo": {
+      "SWAP": "Log in to offer a swap",
+      "GIVEAWAY": "Log in to request this plant",
+      "SELL": "Log in to buy this plant"
+    },
+    "incomingTitle": "Offers and requests",
+    "incomingEmpty": "No offers yet.",
+    "needSwapListing": "To offer a swap, first post one of your plants for swapping.",
+    "postOne": "Post a plant",
+    "offerWhich": "Your plant to offer",
+    "offerPlaceholder": "Choose one of your plants",
+    "messageLabel": {
+      "SWAP": "Message (optional)",
+      "GIVEAWAY": "Why would you like it? (optional)",
+      "SELL": "Message to the seller (optional)"
+    },
+    "propose": {
+      "SWAP": "Offer swap",
+      "GIVEAWAY": "Request this plant",
+      "SELL": "Buy this plant"
+    },
+    "expires": "Closes automatically on {date} if nothing happens.",
+    "confirm": {
+      "WITHDRAW": "Withdraw your offer?",
+      "CONFIRM_RECEIVED": "Confirm you received the plant? This can't be undone."
+    },
+    "action": {
+      "ACCEPT": "Accept",
+      "DECLINE": "Decline",
+      "WITHDRAW": "Withdraw",
+      "CANCEL": "Cancel deal",
+      "PROPOSE_HANDOVER": "Propose handover",
+      "CONFIRM_HANDOVER": "Confirm handover",
+      "CONFIRM_RECEIVED": "I received the plant",
+      "REPORT_PROBLEM": "Report a problem"
+    },
+    "reason": "Reason",
+    "reasonOptional": "Reason (optional)",
+    "submit": "Send",
+    "method": {
+      "MEETUP": "Meet up",
+      "PICKUP": "Pick up",
+      "DROPOFF": "Drop off"
+    },
+    "handover": {
+      "title": "Handover",
+      "method": "How",
+      "place": "Where",
+      "placeHint": "A public place is safest, e.g. a park gate or shop front.",
+      "at": "When",
+      "send": "Send proposal",
+      "confirmed": "Both of you agreed.",
+      "waitingOther": "Waiting for the other person to confirm.",
+      "waitingYou": "Confirm if this works for you, or propose another time."
+    },
+    "received": {
+      "title": "Plant received",
+      "yes": "{name} confirmed on {date}",
+      "no": "{name} hasn't confirmed yet",
+      "hint": {
+        "SWAP": "The deal completes when both of you confirm (or 7 days after the first confirmation).",
+        "GIVEAWAY": "The deal completes when the recipient confirms.",
+        "SELL": "The deal completes when the buyer confirms they got the plant."
+      }
+    },
+    "reportHint": "This cancels the deal and sends a report to our team.",
+    "reportReason": "What happened?",
+    "reportDetails": "Details (optional)",
+    "reportReasons": {
+      "SCAM": "Scam or asked for money",
+      "ABUSE": "Abusive behaviour",
+      "SPAM": "Spam",
+      "INAPPROPRIATE": "Inappropriate",
+      "OTHER": "No-show, wrong or dead plant, or other"
+    },
+    "reasons": {
+      "DISPUTE": "Cancelled after a reported problem.",
+      "LISTING_RESERVED": "The plant was promised to someone else.",
+      "OFFERED_LISTING_UNAVAILABLE": "The offered plant is no longer available.",
+      "LISTING_UNAVAILABLE": "The plant was taken down by its owner.",
+      "USER_BLOCKED": "Ended because one of you blocked the other."
+    },
+    "system": "System",
+    "timeline": "Timeline",
+    "event": {
+      "PROPOSED": "made the offer",
+      "ACCEPTED": "accepted",
+      "SCHEDULED": "agreed the handover",
+      "COMPLETED": "completed the deal",
+      "DECLINED": "declined",
+      "WITHDRAWN": "withdrew",
+      "EXPIRED": "closed it — no response in time",
+      "CANCELLED": "cancelled",
+      "HANDOVER_PROPOSED": "proposed a handover",
+      "HANDOVER_CONFIRMED": "confirmed the handover",
+      "RECEIVED_CONFIRMED": "confirmed receiving the plant"
+    },
+    "openChat": "Open chat",
+    "howToGet": "How do you want to get it?",
+    "pickup": "I'll pick it up or meet",
+    "delivery": "Home delivery (+{charge})",
+    "addressLabel": "Delivery address",
+    "addressHint": "Only the owner sees this.",
+    "priceLabel": "Price",
+    "deliveryLabel": "Delivery",
+    "totalLabel": "Total",
+    "payDirect": "Pay the owner directly when you get the plant (cash, bKash or Nagad). The site never takes payments."
+  },
+  "Block": {
+    "block": "Block",
+    "unblock": "Unblock",
+    "confirm": "Block this person? You won't see each other's plants, can't message or trade, and open deals between you end.",
+    "blockedHint": "You blocked this person."
+  },
+  "Chat": {
+    "inboxTitle": "Messages",
+    "empty": "No conversations yet. Ask about a plant to start one.",
+    "systemPreview": "Deal update",
+    "photo": "Photo",
+    "unread": "{count, number} unread",
+    "you": "You",
+    "someone": "Someone",
+    "loadOlder": "Load earlier messages",
+    "sending": "Sending…",
+    "failedRetry": "Not sent — tap to retry",
+    "moneyWarning": "Careful: this mentions money. Swaps and giveaways are free, so never send money for them.",
+    "seen": "Seen",
+    "attachPhoto": "Attach a photo",
+    "placeholder": "Write a message",
+    "send": "Send",
+    "offline": "Reconnecting…",
+    "safety": "Meet in a public place. Only pay once the plant is in your hands, never in advance.",
+    "readOnly": {
+      "BLOCKED": "You can't send messages in this conversation.",
+      "LISTING_REMOVED": "This plant was removed, so the conversation is closed.",
+      "USER_SUSPENDED": "This account is suspended, so the conversation is closed."
+    },
+    "noDeal": "No deal yet. Make an offer or request from the plant's page.",
+    "deal": "Deal",
+    "dealDetails": "Deal details & timeline",
+    "askOwner": "Ask the owner",
+    "system": {
+      "UNKNOWN": "The deal was updated.",
+      "LISTING_UPDATED": "The plant's details were updated.",
+      "DEAL_PROPOSED": "{actor} made an offer.",
+      "DEAL_ACCEPTED": "{actor} accepted the offer.",
+      "DEAL_DECLINED": "The offer was declined.",
+      "DEAL_WITHDRAWN": "{actor} withdrew the offer.",
+      "DEAL_EXPIRED": "The deal closed — no response in time.",
+      "DEAL_CANCELLED": "The deal was cancelled.",
+      "DEAL_COMPLETED": "The deal is complete. Enjoy your plant! 🌱",
+      "DEAL_SCHEDULED": "The handover is agreed.",
+      "DEAL_HANDOVER_PROPOSED": "{actor} proposed a handover time and place.",
+      "DEAL_HANDOVER_CONFIRMED": "{actor} confirmed the handover.",
+      "DEAL_RECEIVED_CONFIRMED": "{actor} confirmed receiving the plant."
+    },
+    "removed": "This message was removed by a moderator.",
+    "deletedUser": "Deleted user"
+  },
+  "Notifications": {
+    "title": "Notifications",
+    "empty": "Nothing yet. News about your offers and deals shows up here.",
+    "someone": "Someone",
+    "type": {
+      "DEAL_PROPOSED": "{actor} is interested in “{title}”",
+      "DEAL_ACCEPTED": "{actor} accepted your request for “{title}”",
+      "DEAL_DECLINED": "Your request for “{title}” was declined",
+      "DEAL_WITHDRAWN": "{actor} withdrew their request for “{title}”",
+      "DEAL_EXPIRED": "The deal for “{title}” expired",
+      "DEAL_CANCELLED": "The deal for “{title}” was cancelled",
+      "DEAL_HANDOVER_PROPOSED": "{actor} proposed a handover for “{title}”",
+      "DEAL_HANDOVER_CONFIRMED": "{actor} confirmed the handover for “{title}”",
+      "DEAL_RECEIVED_CONFIRMED": "{actor} confirmed receiving their plant (“{title}”)",
+      "DEAL_COMPLETED": "The deal for “{title}” is complete — leave a review",
+      "DEAL_RECEIPT_REMINDER": "Did you receive your plant? Confirm the deal for “{title}”",
+      "UNKNOWN": "You have a new notification",
+      "ARTICLE_APPROVED": "Your article “{title}” is published",
+      "ARTICLE_REJECTED": "Your article “{title}” needs changes"
+    }
+  },
+  "Review": {
+    "title": "Reviews",
+    "prompt": "How did it go with {name}?",
+    "rating": "Rating",
+    "comment": "Comment (optional)",
+    "submit": "Send review",
+    "mine": "Your review",
+    "theirs": "{name}'s review",
+    "hidden": "Reviews stay hidden until you have both rated, or until {date}.",
+    "closed": "The time for reviewing this deal is over.",
+    "stars": "{count, number} out of 5"
+  },
+  "Report": {
+    "report": "Report",
+    "hint": "Our team reviews every report. The other person isn't told who reported them.",
+    "sent": "Thank you. We'll look into it.",
+    "other": "Something else"
+  },
+  "Blog": {
+    "title": "Plant care blog",
+    "description": "Plant care tips, rooftop gardening and swap stories from plant lovers in Dhaka.",
+    "write": "Write an article",
+    "search": "Search articles",
+    "searchPlaceholder": "Search articles…",
+    "category": "Category",
+    "language": "Article language",
+    "any": "Any",
+    "apply": "Apply",
+    "reset": "Reset",
+    "loadFailed": "Couldn't load articles. Please try again.",
+    "empty": "No articles yet.",
+    "pagination": "Pages",
+    "prev": "Previous",
+    "next": "Next",
+    "tags": "Tags",
+    "view": "View article",
+    "comments": "{count, plural, =0 {Comments} one {# comment} other {# comments}}",
+    "addComment": "Add a comment",
+    "postComment": "Post comment",
+    "loginToComment": "Log in to comment",
+    "contactWarning": "Your comment has a phone number or email in it. Everyone can read comments, so think twice before sharing contact details.",
+    "status": {
+      "DRAFT": "Draft",
+      "PENDING_REVIEW": "Waiting for review",
+      "PUBLISHED": "Published",
+      "REJECTED": "Needs changes",
+      "UNPUBLISHED": "Unpublished"
+    },
+    "read": "Read"
+  },
+  "MyArticles": {
+    "title": "My articles",
+    "new": "Write an article",
+    "empty": "You haven't written anything yet."
+  },
+  "ArticleEditor": {
+    "newTitle": "Write an article",
+    "editTitle": "Edit article",
+    "title": "Title",
+    "language": "Article language",
+    "category": "Category",
+    "categoryHint": "Needed before you submit.",
+    "chooseCategory": "Choose a category",
+    "body": "Article",
+    "excerpt": "Short summary",
+    "excerptHint": "Shown in lists and link previews. Leave empty to use the first lines of the article.",
+    "tags": "Tags",
+    "tagsHint": "Up to 5, separated by commas, e.g. rose, rooftop garden",
+    "saveDraft": "Save draft",
+    "submit": "Submit for review",
+    "publish": "Publish",
+    "saved": "Saved.",
+    "cover": "Cover photo",
+    "reviewNote": "Reviewer's note:",
+    "contactWarning": "This article has a phone number or email in it. Articles are public, so think twice before sharing contact details.",
+    "withdraw": "Withdraw to edit",
+    "unpublish": "Unpublish",
+    "unpublishConfirm": "Unpublish this article? It disappears from the blog. If you edit it, it goes through review again.",
+    "statusHint": {
+      "DRAFT": "Only you can see it. Submit it when it's ready.",
+      "PENDING_REVIEW": "An admin will review it soon. Withdraw it if you want to make changes.",
+      "PUBLISHED": "Live on the blog.",
+      "REJECTED": "Make the changes below and submit again.",
+      "UNPUBLISHED": "Hidden from the blog. Edit and submit it to publish again."
+    },
+    "toolbar": {
+      "label": "Formatting",
+      "h2": "Heading",
+      "h3": "Subheading",
+      "bold": "Bold",
+      "italic": "Italic",
+      "underline": "Underline",
+      "strike": "Strikethrough",
+      "bulletList": "Bulleted list",
+      "orderedList": "Numbered list",
+      "quote": "Quote",
+      "link": "Link",
+      "undo": "Undo",
+      "redo": "Redo",
+      "linkPrompt": "Link address (https://…)"
+    }
+  },
+  "Footer": {
+    "tagline": "A free place for Dhaka's plant lovers to swap plants, give them away and share what they know.",
+    "free": "No fees. We never take a cut.",
+    "supportTitle": "Enjoying the site?",
+    "supportText": "Swapping plants will always be free. If you'd like to help with server costs, you can treat us to tea and a samosa.",
+    "supportButton": "Buy us a samosa",
+    "plants": "Plants",
+    "browse": "Browse all",
+    "swaps": "Swaps",
+    "giveaways": "Giveaways",
+    "post": "Post a plant",
+    "blog": "Blog",
+    "allArticles": "All articles",
+    "plantCare": "Plant care",
+    "rooftop": "Rooftop & balcony",
+    "write": "Write an article",
+    "account": "Account",
+    "myListings": "My listings",
+    "myDeals": "My deals",
+    "messages": "Messages",
+    "profile": "My profile",
+    "copyright": "© {name}",
+    "madeIn": "Made with 🌱 in Dhaka",
+    "legal": "About",
+    "sales": "Plants for sale"
+  },
+  "Legal": {
+    "updated": "Last updated: {date}",
+    "contact": "Questions? Write to {email}.",
+    "links": {
+      "privacy": "Privacy policy",
+      "terms": "Terms of use",
+      "guidelines": "Community guidelines"
+    },
+    "privacy": {
+      "title": "Privacy policy",
+      "intro": "{name} is a free place for Dhaka's plant lovers to swap and give away plants. This page explains what we collect, why, and what you can do about it.",
+      "sections": [
+        {
+          "h": "What we collect",
+          "p": "Your name, email address, Dhaka area and password (stored only as a one-way hash). Optionally a phone number, a short bio and a profile photo. The plants you post, their photos, your messages, deals, reviews, articles and comments. For security we also keep your IP address at sign-up and basic device information for your login sessions."
+        },
+        {
+          "h": "Why we use it",
+          "p": "To run the service: show your plants, connect you with other plant lovers, deliver messages, send the emails you need (codes, deal updates), keep accounts safe and stop spam, scams and abuse. We do not sell your data and we show no ads."
+        },
+        {
+          "h": "Who sees what",
+          "p": "Everyone can see your name, area, profile photo, bio, active plants, reviews and published articles. Your email and phone number are never shown publicly; you decide if you share your phone in a chat. Messages are visible only to the two people in the conversation, and to our moderators if a message is reported."
+        },
+        {
+          "h": "Where it is stored",
+          "p": "On servers we rent for {name}. Connections are encrypted (HTTPS). Photos are re-encoded when you upload them, which removes hidden data such as GPS location."
+        },
+        {
+          "h": "How long we keep it",
+          "p": "As long as your account exists. You can delete your account at any time from your profile settings: your plants are removed, open deals end, and your name, email, phone, photo and bio are erased. Messages you sent stay in the other person's chat but show \"deleted user\". You choose whether your articles are deleted or kept without your name."
+        },
+        {
+          "h": "Cookies",
+          "p": "We use one cookie to keep you logged in, and your browser stores a few preferences (like your language). No advertising or tracking cookies."
+        }
+      ]
+    },
+    "terms": {
+      "title": "Terms of use",
+      "intro": "By using {name} you agree to these terms. They are short; please read them.",
+      "sections": [
+        {
+          "h": "No fees",
+          "p": "{name} is for swapping, giving away and selling plants. Sellers set their own price and delivery charge, and buyers pay them directly. {name} takes no payments and no fees, and is not a party to any sale."
+        },
+        {
+          "h": "Who can use it",
+          "p": "You need to be 18 or older, or have a parent's or guardian's permission. One person, one account. Keep your password to yourself."
+        },
+        {
+          "h": "Your content",
+          "p": "You own the photos and text you post. You give {name} permission to show them on the site so the service can work. Only post photos you took or have the right to use, and describe your plants honestly."
+        },
+        {
+          "h": "Not allowed",
+          "p": "Scams, harassment, hate, spam, fake accounts, sharing other people's personal information, and plants that are illegal or protected in Bangladesh. Follow the community guidelines."
+        },
+        {
+          "h": "Meeting and handover",
+          "p": "Swaps happen between members. {name} is not a party to them and cannot guarantee a plant's condition or that someone shows up. Meet in a public place, check the plant, and use reviews and reports to help others."
+        },
+        {
+          "h": "Moderation",
+          "p": "We may remove content, end deals or suspend accounts that break these terms, and we may change the service. If you think we made a mistake, write to us."
+        },
+        {
+          "h": "Liability",
+          "p": "The service is provided as it is. To the extent the law allows, {name} is not responsible for losses that come from deals between members."
+        },
+        {
+          "h": "Law and changes",
+          "p": "These terms follow the laws of Bangladesh. If we change them in an important way we will tell you on the site or by email before the change applies."
+        }
+      ]
+    },
+    "guidelines": {
+      "title": "Community guidelines",
+      "intro": "A few simple rules keep {name} friendly. Breaking them can get content removed or an account suspended.",
+      "sections": [
+        {
+          "h": "Be kind",
+          "p": "Polite messages, no insults, no pressure. If you change your mind, say so and withdraw the offer."
+        },
+        {
+          "h": "Be honest",
+          "p": "Real photos of the actual plant, its real size and health. Mention pests or problems."
+        },
+        {
+          "h": "Money, safely",
+          "p": "Swaps and giveaways are free: if someone asks for money there, don't pay, and report them. For sales, pay only once the plant is in your hands, never in advance."
+        },
+        {
+          "h": "Meet safely",
+          "p": "Choose a public place and daytime if you can. Tell a friend where you are going. Never share your home address in a public post."
+        },
+        {
+          "h": "Show up",
+          "p": "Keep the time you agreed. If something comes up, message the other person early."
+        },
+        {
+          "h": "Protect nature",
+          "p": "No wild-collected, protected or illegal plants."
+        },
+        {
+          "h": "Report and block",
+          "p": "Use \"Report\" for anything that breaks these rules and \"Block\" to stop someone contacting you. Reports are confidential."
+        }
+      ]
+    }
+  },
+  "Account": {
+    "title": "Delete account",
+    "intro": "This can't be undone. Your plants are removed, open deals end, and your name, email, phone, photo and bio are erased. Messages you sent stay in other people's chats as \"deleted user\".",
+    "password": "Your password",
+    "deleteArticles": "Also delete my articles (otherwise they stay on the blog without my name)",
+    "confirm": "Delete my account",
+    "deleted": "Your account was deleted.",
+    "open": "Delete account…"
+  },
+  "Admin": {
+    "title": "Admin",
+    "nav": {
+      "dashboard": "Dashboard",
+      "reports": "Reports",
+      "articles": "Articles",
+      "users": "People",
+      "listings": "Listings",
+      "masterData": "Areas & plants"
+    },
+    "stats": {
+      "users": "Active people",
+      "suspendedUsers": "Suspended",
+      "activeListings": "Active listings",
+      "pendingArticles": "Articles to review",
+      "openReports": "Open reports",
+      "deals": "Deals by status"
+    },
+    "status": {
+      "OPEN": "Open",
+      "ACTIONED": "Actioned",
+      "DISMISSED": "Dismissed",
+      "ACTIVE": "Active",
+      "SUSPENDED": "Suspended"
+    },
+    "target": {
+      "USER": "Person",
+      "LISTING": "Listing",
+      "MESSAGE": "Message",
+      "ARTICLE": "Article",
+      "COMMENT": "Comment",
+      "DEAL": "Deal"
+    },
+    "reportedBy": "Reported by {name}",
+    "system": "System",
+    "owner": "Owner: {name}",
+    "open": "Open",
+    "note": "Note (optional)",
+    "action": {
+      "DISMISS": "Dismiss",
+      "REMOVE_CONTENT": "Remove content",
+      "SUSPEND_USER": "Suspend owner"
+    },
+    "empty": "Nothing here. 🌱",
+    "search": "Search",
+    "suspend": "Suspend",
+    "unsuspend": "Unsuspend",
+    "suspendConfirm": "Suspend {name}? Their open deals end and their plants are hidden.",
+    "remove": "Remove",
+    "removeConfirm": "Remove this listing? Open deals on it end.",
+    "sameIp": "{count, number} other accounts from the same IP",
+    "liveListings": "{count, number} live listings",
+    "reports": "{count, number} open reports",
+    "approve": "Approve",
+    "reject": "Reject",
+    "rejectNote": "What should the author change?",
+    "preview": "Preview",
+    "unpublish": "Unpublish",
+    "add": "Add",
+    "save": "Save",
+    "edit": "Edit",
+    "delete": "Delete",
+    "active": "Active",
+    "fields": {
+      "slug": "Slug (a-z, 0-9, -)",
+      "nameBn": "Name (Bangla)",
+      "nameEn": "Name (English)",
+      "zone": "Zone",
+      "sortOrder": "Order",
+      "scientificName": "Scientific name",
+      "careLevelDefault": "Default care"
+    },
+    "tabs": {
+      "areas": "Areas",
+      "species": "Plants",
+      "categories": "Blog categories"
+    }
+  },
+  "NotFound": {
+    "title": "Page not found",
+    "body": "This page may have moved, or the link is wrong.",
+    "home": "Go home",
+    "browse": "Find plants"
+  }
+}

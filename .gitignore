@@ -1,0 +1,25 @@
+# Secrets and local-only files (CLAUDE.md: secrets live in .env, never committed)
+.env
+.env.*
+!.env.example
+!.env.*.example
+*.local.md
+*.pem
+*.key
+
+# Server-side runtime data
+/backups/
+/data/
+
+# Claude Code local settings
+.claude/settings.local.json
+
+# Editors / OS
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log

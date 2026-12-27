@@ -1,0 +1,100 @@
+app:
+  name: Charabodol   # brand name (English) — the only backend place it lives, with name-bn
+  name-bn: চারাবদল
+  frontend-url: ${FRONTEND_URL:http://localhost:3000}
+  cors-origins: ${CORS_ORIGINS:http://localhost:3000}
+  jwt:
+    secret: ${JWT_SECRET}          # >= 32 bytes; required, no default (EC50)
+    access-ttl: 15m
+    refresh-ttl: 30d
+  cookie-secure: ${COOKIE_SECURE:false}   # true behind TLS in prod
+  mail-from: ${MAIL_FROM:no-reply@localhost}
+  mail-async: true
+  storage:
+    endpoint: ${S3_ENDPOINT:http://localhost:9000}
+    access-key: ${S3_ACCESS_KEY:plantswap}
+    secret-key: ${S3_SECRET_KEY:plantswap-secret}
+    bucket: ${S3_BUCKET:plantswap}
+    public-url: ${S3_PUBLIC_URL:http://localhost:9000/plantswap}
+    presign-endpoint: ${S3_PRESIGN_ENDPOINT:${S3_ENDPOINT:http://localhost:9000}}   # browser-reachable S3 host (private chat images)
+  blog:
+    single-admin: ${BLOG_SINGLE_ADMIN:true}   # EC35: false once several admins review each other's articles
+  rate-limit:                      # EC16 / EC10
+    auth-per-minute: 10
+    otp-per-15-minutes: 3
+    signups-per-day: 5
+
+spring:
+  application:
+    name: ${app.name}
+  config:
+    import: optional:file:.env[.properties]
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/plantswap}
+    username: ${DB_USER:plantswap}
+    password: ${DB_PASSWORD:plantswap}
+    hikari:
+      connection-init-sql: SET TIME ZONE 'UTC'   # EC45: DB sessions in UTC regardless of JVM zone
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate.jdbc.time_zone: UTC
+      hibernate.default_batch_fetch_size: 50   # card grids load images/areas/species in one query each
+  flyway:
+    locations: classpath:db/migration
+  jackson:
+    time-zone: UTC
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+  mail:
+    host: ${MAIL_HOST:localhost}
+    port: ${MAIL_PORT:1025}
+    username: ${MAIL_USERNAME:}
+    password: ${MAIL_PASSWORD:}
+    properties:
+      mail.smtp.auth: ${MAIL_SMTP_AUTH:false}            # true for any real provider (Brevo, SES, Mailgun…)
+      mail.smtp.starttls.enable: ${MAIL_STARTTLS:false}  # true on port 587
+      mail.smtp.connectiontimeout: 10000
+      mail.smtp.timeout: 10000
+      mail.smtp.writetimeout: 10000
+  messages:
+    basename: i18n/mail
+    fallback-to-system-locale: false   # unknown locale -> mail.properties (English), not the server's locale
+  servlet:
+    multipart:
+      max-file-size: 10MB          # EC17
+      max-request-size: 11MB
+
+server:
+  port: ${SERVER_PORT:8080}
+  forward-headers-strategy: native   # real client IP behind Nginx (rate limits)
+  tomcat:
+    remoteip:
+      # Only these peers may set X-Forwarded-For. Default trusts NO proxy, so clients can't spoof their
+      # IP to dodge rate limits; set to the Nginx container's address (regex) in prod (M8).
+      internal-proxies: ${TRUSTED_PROXIES:}
+
+management:
+  health:
+    mail:
+      enabled: false   # SMTP hiccups must not mark the API unhealthy
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      probes:
+        enabled: true
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+  paths-to-match: /api/**
+  default-produces-media-type: application/json
